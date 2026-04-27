@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>🏎️ The Pocket Garage - Ferrari F40 Giveaway Picker</title>
+    <meta name="description" content="Spin the wheel giveaway picker for The Pocket Garage Instagram Ferrari F40 giveaway">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Particle Canvas Background -->
+    <canvas id="particles-bg"></canvas>
+
+    <!-- Header / Instagram Profile Section -->
+    <header id="profile-section">
+        <div class="profile-card">
+            <div class="profile-avatar-ring">
+                <div class="profile-avatar">
+                    <span class="avatar-text">TPG</span>
+                </div>
+            </div>
+            <div class="profile-info">
+                <div class="profile-name-row">
+                    <h1 class="profile-handle">the_pocketgarage</h1>
+                    <span class="verified-badge">✓</span>
+                </div>
+                <p class="profile-display-name">The Pocket Garage</p>
+                <div class="profile-stats">
+                    <div class="stat"><span class="stat-num">63</span> posts</div>
+                    <div class="stat"><span class="stat-num">172</span> followers</div>
+                    <div class="stat"><span class="stat-num">20</span> following</div>
+                </div>
+                <p class="profile-bio">
+                    Diecast Car Collector | Unboxings & Cinematics<br>
+                    Hot Wheels • Mini GT • Majorette • CCA • Bburago • Enchery<br>
+                    1:64 Scale
+                </p>
+            </div>
+        </div>
+        <div class="giveaway-banner">
+            <div class="banner-glow"></div>
+            <h2>🏎️ GIVEAWAY ALERT 🏎️</h2>
+            <p>Win this stunning 💛 Yellow Ferrari F40 💛</p>
+            <div class="reel-links">
+                <a href="https://www.instagram.com/reel/DXlM103kgV6/" target="_blank" class="reel-link">📱 Reel 1</a>
+                <a href="https://www.instagram.com/reel/DXji1-3kgPg/" target="_blank" class="reel-link">📱 Reel 2</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <section id="stats-bar">
+        <div class="stat-chip">
+            <span class="chip-icon">👥</span>
+            <span class="chip-label">Total Comments</span>
+            <span class="chip-value" id="total-comments">1,854</span>
+        </div>
+        <div class="stat-chip">
+            <span class="chip-icon">✨</span>
+            <span class="chip-label">Eligible Entries</span>
+            <span class="chip-value" id="unique-entries">0</span>
+        </div>
+        <div class="stat-chip">
+            <span class="chip-icon">👤</span>
+            <span class="chip-label">Followers</span>
+            <span class="chip-value">174</span>
+        </div>
+        <div class="stat-chip">
+            <span class="chip-icon">🎯</span>
+            <span class="chip-label">Reels Scraped</span>
+            <span class="chip-value">2</span>
+        </div>
+    </section>
+
+    <!-- Main Wheel Section -->
+    <main id="wheel-section">
+        <h2 class="section-title">
+            <span class="title-decoration">✦</span>
+            Spin The Wheel
+            <span class="title-decoration">✦</span>
+        </h2>
+        <p class="section-subtitle" id="wheel-subtitle">Only followers who commented are eligible • Each gets one chance!</p>
+
+        <div id="wheel-container">
+            <div id="wheel-pointer">▼</div>
+            <canvas id="wheel-canvas"></canvas>
+        </div>
+
+        <button id="spin-btn" onclick="spinWheel()">
+            <span class="btn-text">🎰 SPIN THE WHEEL</span>
+            <span class="btn-glow"></span>
+        </button>
+
+        <!-- Winner Display -->
+        <div id="winner-display" class="hidden">
+            <div class="winner-bg-effects">
+                <div class="winner-ring ring-1"></div>
+                <div class="winner-ring ring-2"></div>
+                <div class="winner-ring ring-3"></div>
+            </div>
+            <div class="winner-content">
+                <p class="winner-label">🎉 THE WINNER IS 🎉</p>
+                <h2 class="winner-name" id="winner-name">@username</h2>
+                <p class="winner-sub">Congratulations! 🏆 You've won the Yellow Ferrari F40!</p>
+                <a id="winner-profile-link" href="#" target="_blank" class="winner-profile-btn">
+                    View Instagram Profile →
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Participants Grid -->
+    <section id="participants-section">
+        <h2 class="section-title">
+            <span class="title-decoration">✦</span>
+            All Participants
+            <span class="title-decoration">✦</span>
+        </h2>
+        <p class="section-subtitle">Only followers who commented on the reels are eligible ✅</p>
+        <div id="participants-grid"></div>
+    </section>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with ❤️ for <a href="https://www.instagram.com/the_pocketgarage/" target="_blank">@the_pocketgarage</a></p>
+        <p class="footer-sub">Fair & transparent giveaway picker • All entries are verified unique commenters</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
